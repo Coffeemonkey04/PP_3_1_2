@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Управление пользователями</title>
+</head>
+<body>
+<div class="admin-card">
+    <h2>Мой профиль (администратор)</h2>
+    <p><strong>ID:</strong> <span th:text="${currentUser.id}">1</span></p>
+    <p><strong>Username:</strong> <span th:text="${currentUser.username}">admin</span></p>
+    <p><strong><span class="label">Роли:</span></strong> <span th:text="${currentUser.getFormattedRoles()}">ADMIN, USER</span></p>
+    </p>
+</div>
+
+<form th:action="@{/admin/add}" method="get">
+    <button type="submit">Добавить пользователя</button>
+</form>
+
+<br>
+
+<h2>Список пользователей</h2>
+
+<div>
+    <table th:border="1">
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Пароль</th>
+            <th>Список ролей</th>
+            <th>Действие</th>
+        </tr>
+        <tr th:each="user : ${users}">
+            <td th:text="${user.getId()}"></td>
+            <td th:text="${user.getUsername()}"></td>
+            <td th:text="${user.getPassword()}"></td>
+            <td th:text="${user.getFormattedRoles()}"></td>
+            <td>
+                <a th:href="@{'/users/edit/?id=' + ${user.id}}">Изменить</a>
+                |
+                <form th:action="@{/users/delete}" method="post" style="display:inline;">
+                    <input type="hidden" name="id" th:value="${user.id}">
+                    <button type="submit"
+                            style="background:none; border:none; color:blue; text-decoration:underline; cursor:pointer;">
+                        Удалить
+                    </button>
+                </form>
+            </td>
+        </tr>
+    </table>
+</div>
+<br><br>
+<div th:replace="~{header :: header}"></div>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Доступ запрещён</title>
+  <style>
+    body { font-family: Arial; text-align: center; margin-top: 50px; }
+    .error-box {
+      border: 1px solid #ff6b6b;
+      background-color: #ffe6e6;
+      padding: 30px;
+      border-radius: 10px;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+    h1 { color: #d63031; }
+    .emoji { font-size: 50px; }
+  </style>
+</head>
+<body>
+<div class="error-box">
+  <div class="emoji">😕</div>
+  <h1>Упс! Нет доступа</h1>
+  <p th:if="${#authorization.expression('isAuthenticated()')}">
+    Ваши роли: <span th:text="${currentUser.getFormattedRoles()}">[ROLE_USER]</span>
+  </p>
+  <p th:if="${#authorization.expression('isAuthenticated()')}">
+    Вы вошли как <strong th:text="${#authentication.name}">user</strong>,
+    но у вашей учётной записи нет прав для просмотра этой страницы.
+  </p>
+  <p th:unless="${#authorization.expression('isAuthenticated()')}">
+    Пожалуйста, <a th:href="@{/login}">войдите в систему</a>.
+  </p>
+  <p>Обратитесь к администратору для получения соответствующих прав.</p>
+  <div th:replace="~{header :: header}"></div>
+</div>
+</body>
+</html>

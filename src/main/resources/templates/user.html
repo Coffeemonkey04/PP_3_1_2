@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:th="http://www.thymeleaf.org"
+      lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spring Security Example</title>
+</head>
+<body>
+<h1>Мой профиль</h1>
+
+<div class="user-card">
+    <p><strong><span class="label">ID:</span></strong> <span th:text="${user.id}">1</span></p>
+    <p><strong><span class="label">Username:</span></strong> <span th:text="${user.username}">admin</span></p>
+    <p><strong><span class="label">Роли:</span></strong> <span th:text="${user.formattedRoles}">ADMIN, USER</span></p>
+    </p>
+</div>
+
+<br><br>
+<div th:replace="~{header :: header}"></div>
+</body>
+</html>

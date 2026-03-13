@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Добавление пользователя</title>
+</head>
+<body>
+
+<h2>Информация о пользователе:</h2>
+
+<form th:action="@{/users/add}" method="post" th:object="${newUser}">
+    <table>
+        <tr>
+            <td><label>Username:</label>
+            <td><input type="text" name="username" required></td>
+        </tr>
+
+        <tr>
+            <td><label>Пароль:</label></td>
+            <td><input type="text" name="password" required></td>
+        </tr>
+
+        <tr>
+            <td><label>Роли:</label></td>
+            <td>
+                <select multiple name="roleIds">"
+                    <option th:each="role : ${allRoles}"
+                            th:value="${role.id}"
+                            th:text="${role.name.replace('ROLE_', '')}">
+                    </option>
+                </select>
+                <br/>
+                <small>Удерживайте Ctrl для выбора нескольких ролей</small>
+            </td>
+        </tr>
+    </table>
+
+    <button type="submit">Сохранить</button>
+    <a href="/"><button type="button">Отмена</button></a>
+</form>
+
+</body>
+</html>
