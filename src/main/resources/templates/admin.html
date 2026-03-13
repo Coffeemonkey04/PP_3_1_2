@@ -38,9 +38,9 @@
             <td th:text="${user.getPassword()}"></td>
             <td th:text="${user.getFormattedRoles()}"></td>
             <td>
-                <a th:href="@{'/users/edit/?id=' + ${user.id}}">Изменить</a>
+                <a th:href="@{/admin/editUser(id=${user.id})}">Изменить</a>
                 |
-                <form th:action="@{/users/delete}" method="post" style="display:inline;">
+                <form th:action="@{/admin/deleteUser}" method="post" style="display:inline;">
                     <input type="hidden" name="id" th:value="${user.id}">
                     <button type="submit"
                             style="background:none; border:none; color:blue; text-decoration:underline; cursor:pointer;">

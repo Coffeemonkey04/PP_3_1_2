@@ -9,7 +9,7 @@
 
 <h2>Информация о пользователе:</h2>
 
-<form th:action="@{/users/add}" method="post" th:object="${newUser}">
+<form th:action="@{/admin/addUser}" method="post" th:object="${newUser}">
     <table>
         <tr>
             <td><label>Username:</label>
@@ -37,8 +37,11 @@
     </table>
 
     <button type="submit">Сохранить</button>
-    <a href="/"><button type="button">Отмена</button></a>
+    <a href="/admin"><button type="button">Отмена</button></a>
 </form>
+
+<br><br>
+<div th:replace="~{header :: header}"></div>
 
 </body>
 </html>
