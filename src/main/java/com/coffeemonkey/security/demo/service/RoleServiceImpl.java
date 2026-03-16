@@ -1,5 +1,6 @@
 package com.coffeemonkey.security.demo.service;
 
+import com.coffeemonkey.security.demo.dao.RoleDao;
 import com.coffeemonkey.security.demo.model.Role;
 import com.coffeemonkey.security.demo.model.User;
 import jakarta.persistence.EntityManager;
@@ -15,16 +16,19 @@ import java.util.List;
 @Transactional
 public class RoleServiceImpl implements RoleService{
 
-    @PersistenceContext
-    private EntityManager entityManager;
+    private final RoleDao roleDao;
+
+    RoleServiceImpl(RoleDao roleDao) {
+        this.roleDao = roleDao;
+    }
 
     @Override
     public Role findById(Long id) {
-        return entityManager.find(Role.class, id);
+        return roleDao.findById(id);
     }
 
     @Override
     public List<Role> findAll() {
-        return entityManager.createQuery("select u from Role u", Role.class).getResultList();
+        return roleDao.findAll();
     }
 }
