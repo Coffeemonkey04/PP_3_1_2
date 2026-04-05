@@ -14,7 +14,7 @@ public interface UserDao {
 
     User getUserById(long id);
 
-    User getUserByUsername(String username);
+    User getUserByEmail(String email);
 
     void updateUser(User user);
 }

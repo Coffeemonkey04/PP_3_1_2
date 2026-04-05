@@ -16,22 +16,21 @@ public class UserDetailsServiceImpl implements UserDetailsService {
     private EntityManager entityManager;
 
     @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+    public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
         try {
-            // 1. Ищем пользователя по username
             User user = entityManager.createQuery(
-                            "SELECT u FROM User u LEFT JOIN FETCH u.roles WHERE u.username = :username",
+                            "SELECT u FROM User u LEFT JOIN FETCH u.roles WHERE u.email = :email",
                             User.class)
-                    .setParameter("username", username)
+                    .setParameter("email", email)
                     .getSingleResult();
 
-            System.out.println("✅ Найден пользователь: " + user.getUsername());
-            System.out.println("   Роли: " + user.getRoles());
+            System.out.println("Найден пользователь: " + user.getUsername());
+            System.out.println("Роли: " + user.getRoles());
 
             return user;
 
         } catch (NoResultException e) {
-            throw new UsernameNotFoundException("Пользователь не найден: " + username);
+            throw new UsernameNotFoundException("Пользователь не найден: " + email);
         }
     }
 }

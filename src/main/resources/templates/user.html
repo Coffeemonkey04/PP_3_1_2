@@ -1,22 +1,65 @@
 <!DOCTYPE html>
-<html xmlns="http://www.w3.org/1999/xhtml"
-      xmlns:th="http://www.thymeleaf.org"
-      lang="en">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Spring Security Example</title>
+    <title>User information-page</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+    </style>
 </head>
 <body>
-<h1>Мой профиль</h1>
 
-<div class="user-card">
-    <p><strong><span class="label">ID:</span></strong> <span th:text="${user.id}">1</span></p>
-    <p><strong><span class="label">Username:</span></strong> <span th:text="${user.username}">admin</span></p>
-    <p><strong><span class="label">Роли:</span></strong> <span th:text="${user.formattedRoles}">ADMIN, USER</span></p>
-    </p>
+<!-- Header -->
+<div th:replace="~{header :: header}"></div>
+
+<!-- Sidebar: подключаем фрагмент -->
+<div th:replace="~{sidebar :: sidebar(activeTab='user')}"></div>
+
+<!-- Основной контент -->
+<div class="ms-sm-4" style="margin-left: 280px; margin-top: 56px; padding: 2rem;">
+    <div class="row">
+        <main class="col-md-10 ms-sm-auto px-md-4">
+
+            <h1 class="mb-4">User information-page</h1>
+
+            <div class="card border-1 shadow-sm">
+                <div class="card-header bg-white border-bottom-0 pt-3 pb-0">
+                    <h5 class="fw-bold mb-0">About user</h5>
+                </div>
+
+                <div class="card-body p-3">
+                    <div class="table-responsive">
+                        <table class="table table-bordered table-hover align-middle mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>ID</th>
+                                <th>First Name</th>
+                                <th>Last Name</th>
+                                <th>Age</th>
+                                <th>Email</th>
+                                <th>Role</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td th:text="${user.id}"></td>
+                                <td th:text="${user.firstName}"></td>
+                                <td th:text="${user.lastName}"></td>
+                                <td th:text="${user.age}"></td>
+                                <td th:text="${user.email}"></td>
+                                <td th:text="${user.formattedRoles}"></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
 </div>
 
-<br><br>
-<div th:replace="~{header :: header}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

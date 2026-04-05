@@ -35,10 +35,10 @@ public class UserDaoImpl implements UserDao{
     }
 
     @Override
-    public User getUserByUsername(String username) {
+    public User getUserByEmail(String email) {
         TypedQuery<User> query = entityManager.createQuery(
-                "select u from User u left join fetch u.roles where u.username=:username", User.class);
-        query.setParameter("username", username);
+                "select u from User u left join fetch u.roles where u.email=:email", User.class);
+        query.setParameter("email", email);
         return query.getResultStream().findFirst().orElse(null);
     }
 

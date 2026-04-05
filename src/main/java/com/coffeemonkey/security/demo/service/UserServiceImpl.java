@@ -5,7 +5,6 @@ import com.coffeemonkey.security.demo.model.Role;
 import com.coffeemonkey.security.demo.model.User;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
-import org.springframework.stereotype.Repository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,12 +27,12 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public void addUser(String username, String password, List<Long> roleIds) {
+    public void addUser(String firstName, String lastName, int age, String email, String password, List<Long> roleIds) {
         Set<Role> roles = roleIds.stream()
                 .map(roleService::findById)
                 .collect(Collectors.toSet());
 
-        User user = new User(username, passwordEncoder.encode(password), roles);
+        User user = new User(firstName, lastName, age, email, passwordEncoder.encode(password), roles);
         userDao.addUser(user);
     }
 
@@ -53,18 +52,21 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
-    public User getUserByUsername(String username) {
-        return userDao.getUserByUsername(username);
+    public User getUserByEmail(String email) {
+        return userDao.getUserByEmail(email);
     }
 
     @Override
-    public void updateUser(Long id, String username, String password, List<Long> roleIds) {
+    public void updateUser(Long id, String firstName, String lastName, int age, String email, String password, List<Long> roleIds) {
         Set<Role> roles = roleIds.stream()
                 .map(roleService::findById)
                 .collect(Collectors.toSet());
         User user = userDao.getUserById(id);
 
-        user.setUsername(username);
+        user.setFirstName(firstName);
+        user.setLastName(lastName);
+        user.setAge(age);
+        user.setEmail(email);
         user.setPassword(passwordEncoder.encode(password));
         user.setRoles(roles);
         userDao.updateUser(user);

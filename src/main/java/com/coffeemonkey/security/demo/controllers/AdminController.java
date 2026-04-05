@@ -3,13 +3,9 @@ package com.coffeemonkey.security.demo.controllers;
 import com.coffeemonkey.security.demo.model.User;
 import com.coffeemonkey.security.demo.service.RoleService;
 import com.coffeemonkey.security.demo.service.UserService;
-import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -26,9 +22,7 @@ public class AdminController {
     }
 
     @GetMapping
-    public String getUsers(ModelMap model, Authentication authentication) {
-        User currentUser = (User) authentication.getPrincipal();
-        model.addAttribute("currentUser", currentUser);
+    public String getUsers(ModelMap model) {
         model.addAttribute("users", userService.getAllUsers());
         return "admin";
     }
@@ -41,8 +35,8 @@ public class AdminController {
     }
 
     @PostMapping(value = "/addUser")
-    public String addUser(@RequestParam String username, @RequestParam String password, @RequestParam List<Long> roleIds) {
-        userService.addUser(username, password, roleIds);
+    public String addUser(@RequestParam String firstName, @RequestParam String lastName, @RequestParam int age, @RequestParam String email, @RequestParam String password, @RequestParam List<Long> roleIds) {
+        userService.addUser(firstName, lastName, age, email, password, roleIds);
         return "redirect:/admin";
     }
 
@@ -55,9 +49,15 @@ public class AdminController {
     }
 
     @PostMapping("/updateUser")
-    public String updateUser(@RequestParam Long id, @RequestParam String username, @RequestParam(required = false) String password, @RequestParam List<Long> roleIds) {
-        userService.updateUser(id, username, password, roleIds);
-        return "redirect:/";
+    public String updateUser(@RequestParam Long id, @RequestParam String firstName, @RequestParam String lastName, @RequestParam int age, @RequestParam String email, @RequestParam String password, @RequestParam List<Long> roleIds) {
+        userService.updateUser(id, firstName, lastName, age, email, password, roleIds);
+        return "redirect:/admin";
+    }
+    @GetMapping("/delete")
+    public String showDeleteForm(@RequestParam("id") Long id, ModelMap model) {
+        User user = userService.getUserById(id);
+        model.addAttribute("user", user);
+        return "delete";
     }
 
     @PostMapping("/deleteUser")
