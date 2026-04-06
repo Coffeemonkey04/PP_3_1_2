@@ -20,9 +20,7 @@ public class UserController {
 
     @GetMapping
     public String showUserInfo(Authentication authentication, ModelMap model) {
-        String email = authentication.getName();
-        User user = userService.getUserByEmail(email);
-        model.addAttribute("user", user);
+        model.addAttribute("user", userService.getUserByEmail(authentication.getName()));
         return "user";
     }
 }

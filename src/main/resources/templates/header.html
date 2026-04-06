@@ -10,9 +10,9 @@
     <div class="navbar navbar-dark bg-dark px-3 fixed-top">
         <div class="container-fluid">
             <span class="navbar-text text-white">
-                <span th:text="${currentUser.email}" class="fw-bold"></span>
+                <span th:text="${#authentication.principal.email}" class="fw-bold"></span>
                 with roles:
-                <span th:text="${currentUser.formattedRoles}"></span>
+                <span th:text="${#authentication.principal.formattedRoles}"></span>
             </span>
             <div sec:authorize="isAuthenticated()" class="navbar-nav ms-auto">
                 <form th:action="@{/logout}" method="post" class="m-0">
