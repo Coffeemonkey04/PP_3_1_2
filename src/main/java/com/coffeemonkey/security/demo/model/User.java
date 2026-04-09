@@ -7,9 +7,7 @@ import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-import java.util.Collection;
-import java.util.HashSet;
-import java.util.Set;
+import java.util.*;
 import java.util.stream.Collectors;
 
 @Entity
@@ -55,6 +53,22 @@ public class User implements UserDetails {
         this.roles = roles;
     }
 
+    @Transient
+    private List<Long> roleIds;
+
+    public List<Long> getRoleIds() {
+        if (this.roles != null && !this.roles.isEmpty()) {
+            return this.roles.stream()
+                    .map(Role::getId)
+                    .collect(Collectors.toList());
+        }
+        return this.roleIds != null ? this.roleIds : Collections.emptyList();
+    }
+
+    public void setRoleIds(List<Long> roleIds) {
+        this.roleIds = roleIds;
+    }
+
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return roles;
@@ -71,6 +85,9 @@ public class User implements UserDetails {
     }
 
     public String getFormattedRoles() {
+        if (roles == null || roles.isEmpty()) {
+            return "";
+        }
         return roles.stream()
                 .map(Role::getName)
                 .map(name -> name.replace("ROLE_", ""))

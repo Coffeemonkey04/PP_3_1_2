@@ -1,72 +1,36 @@
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.w3.org/1999/xhtml" lang="en">
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>User information-page</title>
+    <title>User profile</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            background-color: #f8f9fa;
-        }
-    </style>
+    <style>body { background-color: #f8f9fa; }</style>
 </head>
 <body>
-
-<!-- Header -->
 <div th:replace="~{header :: header}"></div>
-
-<!-- Sidebar (активная вкладка - user) -->
 <div th:replace="~{sidebar :: sidebar(activeTab='user')}"></div>
 
 <div class="ms-sm-4" style="margin-left: 280px; margin-top: 56px; padding: 2rem;">
-    <div class="row">
-        <main class="col-md-10 ms-sm-auto px-md-4">
-
-            <h1 class="mb-4">User information-page</h1>
-
-            <!-- КАРТОЧКА (Та же структура, что и в admin.html) -->
-            <div class="card border-start border-end border-bottom shadow-sm rounded-bottom">
-
-                <!-- Заголовок "About user" (Серая полоса, как "All users") -->
-                <div class="bg-light px-3 py-2 border-bottom">
-                    <h5 class="mb-0 fw-normal">About user</h5>
-                </div>
-
-                <!-- Тело карточки с отступами -->
-                <div class="p-3">
-                    <div class="table-responsive">
-                        <!-- Таблица: полосатая (striped), без вертикальных границ (border-0 у th) -->
-                        <table class="table table-striped table-hover align-middle mb-0">
-                            <thead class="table-light">
-                            <tr>
-                                <th class="border-0">ID</th>
-                                <th class="border-0">First Name</th>
-                                <th class="border-0">Last Name</th>
-                                <th class="border-0">Age</th>
-                                <th class="border-0">Email</th>
-                                <th class="border-0">Role</th>
-                            </tr>
-                            </thead>
-                            <tbody>
-                            <tr>
-                                <td th:text="${user.id}"></td>
-                                <td th:text="${user.firstName}"></td>
-                                <td th:text="${user.lastName}"></td>
-                                <td th:text="${user.age}"></td>
-                                <td th:text="${user.email}"></td>
-                                <td th:text="${user.formattedRoles}"></td>
-                            </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+    <main class="col-md-10 ms-sm-auto px-md-4">
+        <h1 class="mb-4">User information-page</h1>
+        <div class="card border-start border-end border-bottom shadow-sm rounded-bottom">
+            <div class="bg-light px-3 py-2 border-bottom"><h5 class="mb-0 fw-normal">About user</h5></div>
+            <div class="p-3">
+                <table class="table table-striped mb-0">
+                    <thead class="table-light"><tr><th class="border-0">ID</th><th class="border-0">First Name</th><th class="border-0">Last Name</th><th class="border-0">Age</th><th class="border-0">Email</th><th class="border-0">Role</th></tr></thead>
+                    <tbody>
+                    <tr>
+                        <td id="u-id">-</td><td id="u-fn">-</td><td id="u-ln">-</td>
+                        <td id="u-age">-</td><td id="u-email">-</td><td id="u-role">-</td>
+                    </tr>
+                    </tbody>
+                </table>
             </div>
-            <!-- Конец карточки -->
-
-        </main>
-    </div>
+        </div>
+    </main>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="/js/spa-router.js"></script>
+<script src="/js/user.js"></script>
 </body>
 </html>

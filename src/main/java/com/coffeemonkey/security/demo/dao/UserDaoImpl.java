@@ -15,8 +15,9 @@ public class UserDaoImpl implements UserDao{
     private EntityManager entityManager;
 
     @Override
-    public void addUser(User user) {
+    public User addUser(User user) {
         entityManager.persist(user);
+        return user;
     }
 
     @Override
@@ -44,7 +45,8 @@ public class UserDaoImpl implements UserDao{
 
 
     @Override
-    public void updateUser(User user) {
+    public User updateUser(User user) {
         entityManager.merge(user);
+        return user;
     }
 }

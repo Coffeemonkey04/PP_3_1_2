@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface UserService {
 
-    void addUser(String firstName, String lastName, int age, String email, String password, List<Long> roleIds);
+    User addUser(String firstName, String lastName, int age, String email, String password, List<Long> roleIds);
 
     void removeUserById(long id);
 
@@ -16,5 +16,5 @@ public interface UserService {
 
     User getUserByEmail(String email);
 
-    void updateUser(Long id, String firstName, String lastName, int age, String email, String password, List<Long> roleIds);
+    User updateUser(Long id, String firstName, String lastName, int age, String email, String password, List<Long> roleIds);
 }

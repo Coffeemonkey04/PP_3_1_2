@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface UserDao {
 
-    void addUser(User user);
+    User addUser(User user);
 
     void removeUserById(long id);
 
@@ -16,5 +16,5 @@ public interface UserDao {
 
     User getUserByEmail(String email);
 
-    void updateUser(User user);
+    User updateUser(User user);
 }
