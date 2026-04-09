@@ -1,6 +1,6 @@
 window.initUserPage = function() {
     console.log('🛠 Инициализация User Page');
-    fetch('/api/users/me')
+    fetch('/api/user/me')
         .then(r => r.json())
         .then(u => {
             document.getElementById('u-id').textContent = u.id;

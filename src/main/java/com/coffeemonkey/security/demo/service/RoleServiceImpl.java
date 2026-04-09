@@ -18,7 +18,7 @@ public class RoleServiceImpl implements RoleService{
 
     private final RoleDao roleDao;
 
-    RoleServiceImpl(RoleDao roleDao) {
+    public RoleServiceImpl(RoleDao roleDao) {
         this.roleDao = roleDao;
     }
 

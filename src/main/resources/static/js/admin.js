@@ -43,7 +43,7 @@ window.switchTab = function(tabName) {
 async function loadRolesForSelect(selectId) {
     try {
         // Загружаем всех пользователей, чтобы извлечь уникальные роли
-        const users = await apiCall('/api/users');
+        const users = await apiCall('/api/admin/users');
         const allRoles = new Map();
 
         users.forEach(u => {
@@ -85,7 +85,7 @@ async function apiCall(url, method = 'GET', body = null) {
 // --- DATA LOADING ---
 async function loadUsers() {
     try {
-        const users = await apiCall('/api/users');
+        const users = await apiCall('/api/admin/users');
         const tbody = document.getElementById('users-table-body');
         tbody.innerHTML = users.map(u => `
             <tr>
@@ -104,7 +104,7 @@ async function loadUsers() {
 
 async function loadRolesForSelects() {
     try {
-        const users = await apiCall('/api/users');
+        const users = await apiCall('/api/admin/users');
         const allRoles = new Map();
         users.forEach(u => u.roles.forEach(r => allRoles.set(r.id, r.name.replace('ROLE_', ''))));
 
@@ -120,7 +120,7 @@ async function loadRolesForSelects() {
 // --- MODALS & ACTIONS ---
 window.openEditModal = async (id) => {
     try {
-        const u = await apiCall(`/api/users/${id}`);
+        const u = await apiCall(`/api/admin/users/${id}`);
 
         // Заполняем поля
         document.getElementById('editId').value = u.id;
@@ -160,7 +160,7 @@ window.openDeleteModal = async (id, name) => {
 
     try {
         // Загружаем полные данные пользователя
-        const user = await apiCall(`/api/users/${id}`);
+        const user = await apiCall(`/api/admin/users/${id}`);
 
         // Заполняем поля в модальном окне
         document.getElementById('deleteId').value = user.id;
@@ -225,7 +225,7 @@ function setupEventListeners() {
             };
 
             try {
-                await apiCall('/api/users', 'POST', user);
+                await apiCall('/api/admin/users', 'POST', user);
                 e.target.reset();
                 switchTab('users');
                 loadUsers();
@@ -247,7 +247,7 @@ function setupEventListeners() {
             if (!data.password) delete data.password;
 
             try {
-                await apiCall(`/api/users/${id}`, 'PUT', data);
+                await apiCall(`/api/admin/users/${id}`, 'PUT', data);
                 const modal = bootstrap.Modal.getInstance(document.getElementById('editModal'));
                 if (modal) modal.hide();
                 loadUsers();
@@ -265,7 +265,7 @@ function setupEventListeners() {
             console.log('🗑️ Подтверждение удаления ID:', id);
 
             try {
-                await apiCall(`/api/users/${id}`, 'DELETE');
+                await apiCall(`/api/admin/users/${id}`, 'DELETE');
                 const modal = bootstrap.Modal.getInstance(document.getElementById('deleteModal'));
                 if (modal) modal.hide();
                 loadUsers();

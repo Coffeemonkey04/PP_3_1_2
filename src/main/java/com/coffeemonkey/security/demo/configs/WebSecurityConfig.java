@@ -32,12 +32,11 @@ public class WebSecurityConfig {
                 )
 
                 .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/login", "/webjars/**", "/css/**", "/js/**", "/images/**").permitAll()
-                        .requestMatchers("/api/**").authenticated()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
                         .requestMatchers("/user/**").hasAnyRole("USER", "ADMIN")
-
-                        .anyRequest().permitAll()
+                        .requestMatchers("/api/**").authenticated()
+                        .requestMatchers("/login", "/webjars/**", "/css/**", "/js/**", "/images/**").permitAll()
+                        .anyRequest().authenticated()
                 )
 
                 .formLogin(form -> form
