@@ -21,13 +21,4 @@ public class UserRestController {
         User user = (User) authentication.getPrincipal();
         return ResponseEntity.ok(user);
     }
-
-    @PutMapping("/me")
-    public ResponseEntity<User> updateMyProfile(Authentication authentication, @RequestBody User user) {
-        User currentUser = (User) authentication.getPrincipal();
-        User updated = userService.updateUser(currentUser.getId(), user.getFirstName(), user.getLastName(),
-                user.getAge(), user.getEmail(),
-                user.getPassword(), user.getRoleIds());
-        return ResponseEntity.ok(updated);
-    }
 }
